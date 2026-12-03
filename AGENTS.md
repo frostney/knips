@@ -48,11 +48,13 @@ developed against and it runs every gate**, `lwpt agents` included. The
 thing: it is the release TAG the `cli` and `testing` packages are
 fetched from, not a requirement on the binary doing the fetching.
 
-Everything below the `<!-- lwpt:agents:begin -->` marker at the end of
-this file is **generated** by `lwpt agents` — the toolchain's own
+Everything between the `<!-- lwpt:agents:begin -->` and
+`<!-- lwpt:agents:end -->` markers at the end of this file is
+**generated** by `lwpt agents` — the toolchain's own
 command and manifest reference, refreshed rather than edited.
 `lwpt agents --check` fails when it is stale, and the pre-push hook runs
-that check.
+that check. The `known-good-route:agents` block after it is generated
+by the weekly skills refresh, not by `lwpt agents`.
 
 ```bash
 lwpt install          # resolve cli + testing from the lwpt release tag
