@@ -15,8 +15,9 @@ A change is shippable only when every applicable item holds.
   the dev one back, and the script says so on the way out.
 
   The first four also run as the `pre-push` hook, which is installed by
-  `lefthook install` and is the only automation this repository has —
-  there is no CI service (docs/tooling.md).
+  `lefthook install` and is the only code-gate automation this repository
+  has — there is no CI service (docs/tooling.md); the weekly skills
+  refresh workflow runs no gate.
 - Platform-neutral code has co-located `*.Test.pas` coverage of its
   public surface.
 - Darwin changes have been exercised on a Mac: `knips probe` passes and

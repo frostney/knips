@@ -13,7 +13,7 @@
 - Off-device type-checking of Darwin units uses an FPC cross compiler
   (`ppcrossa64`) with clang as the Mach-O assembler; it catches
   declaration and type errors, not runtime behaviour.
-- Lefthook is the only automation: pre-commit runs `lwpt format`,
+- Lefthook is the only code-gate automation: pre-commit runs `lwpt format`,
   pre-push runs the real gate. There is no CI service — the release gate
   on top of it is `tools/release-gate.sh`, run by hand
   ([Git hooks and the release gate](#git-hooks-and-the-release-gate)).
@@ -120,9 +120,12 @@ types, nothing about the frameworks' behaviour.
 
 ## Git hooks and the release gate
 
-`lefthook.yml` is the whole of knips's automation. There is no CI
-service behind it — no workflow, no pipeline, nothing that runs on a
-server when a branch is pushed. This section used to say the heavyweight
+`lefthook.yml` is the whole of knips's code-gate automation. There is no
+CI service behind it — no pipeline, nothing that runs a gate on a server
+when a branch is pushed. The one workflow,
+`.github/workflows/update-project-skills.yml`, refreshes the vendored
+Agent Skills each Monday and opens a draft pull request; it runs no gate
+and never merges. This section used to say the heavyweight
 gates "belong to CI / the PR flow", which read as though something else
 was running them; nothing was, and in a fresh clone `lefthook install`
 had never been run either, so `.git/hooks` held only samples.

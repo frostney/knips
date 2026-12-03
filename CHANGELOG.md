@@ -15,6 +15,10 @@ Changelog](https://keepachangelog.com/en/1.1.0/)'s: **Added**,
 
 ### Added
 
+- A weekly workflow refreshes the vendored Agent Skills from their
+  recorded sources and opens a draft pull request when they changed;
+  it never merges, and it opens an issue when a refresh is blocked.
+
 - Region selection works from the keyboard: arrows move, Shift resizes,
   Option makes fine adjustments, Tab changes displays, Return confirms
   and Escape cancels. The overlay shows the controls.
