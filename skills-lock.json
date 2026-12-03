@@ -73,12 +73,6 @@
       "skillPath": "roadmap-review/SKILL.md",
       "computedHash": "869a016184d588d15f7cf07e7912558f728d46addbbe6e6f8b618a32f5d76ad5"
     },
-    "software-engineering-excellence": {
-      "source": "frostney/known-good-route",
-      "sourceType": "github",
-      "skillPath": "software-engineering-excellence/SKILL.md",
-      "computedHash": "6dfcc400122c586ca5ffdb1d9d4efbc20f3779f2ae7befea8eb1fc73254af04b"
-    },
     "test-against-spec": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
