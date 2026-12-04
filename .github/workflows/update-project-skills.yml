@@ -7,10 +7,11 @@ name: Update project Agent Skills
 # upstream deletion or rename stops the run and opens one issue in this
 # repository for a person to migrate (see the maintain-project-skills skill).
 #
-# It publishes as the skills GitHub App (SKILLS_APP_ID, SKILLS_APP_PRIVATE_KEY), so the
-# pull request's runs start as for a person's push; with the workflow's own token GitHub
-# would hold them (`action_required`) until someone approved them. A refresh it cannot
-# finish opens one issue in this repository, which the next run that finishes closes.
+# It publishes as the skills GitHub App (SKILLS_APP_ID, SKILLS_APP_PRIVATE_KEY). This
+# repository has no pull_request workflow yet; one added later then runs on the refresh pull
+# request as for a person's push, where the workflow's own token would have GitHub hold its
+# runs (`action_required`) until someone approved them. A refresh it cannot finish opens
+# one issue in this repository, which the next run that finishes closes.
 #
 # The reusable workflow is pinned by full commit SHA. To upgrade, read the
 # known-good-route diff between the old and new pin and change only the SHA
