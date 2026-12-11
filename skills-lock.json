@@ -5,13 +5,13 @@
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "address-feedback/SKILL.md",
-      "computedHash": "1fc7428ca11979f4fbd1101245e582fbce2de9772586426c4858df10807bbd0d"
+      "computedHash": "69ddf07b848aae7330c5ad37fba866ed00bd2792995300b5975d75aac3fa04d5"
     },
     "code-review": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "code-review/SKILL.md",
-      "computedHash": "b21078344ce93e06a668854611893ee2d4c7c8298497f41e1e7dff0f22ed895d"
+      "computedHash": "3ed5ddd2b9b7e748908b46f84db2a99549a1490394241c0719437c4d77f7b607"
     },
     "codebase-audit": {
       "source": "frostney/known-good-route",
@@ -29,25 +29,25 @@
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "create-pr/SKILL.md",
-      "computedHash": "936fcc1e281a2404e73158eac93afb1a6ff9a22dbd493eb2f483bedef80df091"
+      "computedHash": "f644ef8269733f841e35a657515eecadf2b83e737c3d080e422d1feb2e89b2c4"
     },
     "deliver": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "deliver/SKILL.md",
-      "computedHash": "0dfdd078f994ae5b5a62d5dac1b5af66629f39383f16dbb80363d0996db1afd3"
+      "computedHash": "6e4414a682d1e3a1e36ab9ead6a1b30f43503bea2a0cc294dca59c88891429c2"
     },
     "delivery-wait": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "delivery-wait/SKILL.md",
-      "computedHash": "32fb78971ba54eb39dff97a7816781144a2444df72b6efa0f3e4f4898f35f1f4"
+      "computedHash": "68fdbf0585c25dcd1e7b1a01db5ad9e40b391c8ba75a3db69de49b196c2ac193"
     },
     "git-workflow": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "git-workflow/SKILL.md",
-      "computedHash": "5e6052ea4759dd4ac847deb055fe4da22852a4927aa8f8b7cdd898cad97ac84e"
+      "computedHash": "bf6a9a083b8223b033c536b9965829bc383fc89c4b346b3e42f81b779561df83"
     },
     "implement": {
       "source": "frostney/known-good-route",
