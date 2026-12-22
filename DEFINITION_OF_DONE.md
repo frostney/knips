@@ -9,7 +9,8 @@ A change is shippable only when every applicable item holds.
   on -O4's field reordering, which dev builds never exercise, and an
   alignment bug it exposed shipped crash-free in dev mode from the first
   on-device commit. Off a Mac, or without Screen Recording permission,
-  `--no-probe` runs the four that do not need one.
+  `--no-probe` runs the four that do not need one; that is enough only
+  for a change outside the live verifier's scope (below).
 
   **The run leaves `build/knips` a release binary**; `lwpt build` puts
   the dev one back, and the script says so on the way out.
@@ -39,15 +40,16 @@ knips's user records the screen on a Mac and plays the movie. The live
 verifier does the same with the change: real screen content, the
 release binary, output that plays.
 
-**Scope:** every change to code that ships in the `knips` binary
-(`source/`, `lwpt.toml`), the platform-neutral units included, since
-the binary runs them. A change that ships nothing in the binary
-(documentation, skills, workflows, tests alone) is out of scope.
+**Scope:** every change to what is compiled into or bundled with the
+macOS `knips` and `Knips.app`: `source/` (apart from `*.Test.pas` and
+`source/capture-linux/`), `.lwpt/modules/`, `lwpt.toml`, `lwpt.lock` and
+`tools/make-app.sh`. Any other change (documentation, tests, skills,
+workflows, the Linux and Windows spikes) is out of scope.
 
 **Where:** an Apple-silicon Mac, in its logged-in desktop session
 rather than over SSH. The process that launches knips holds the Screen
 Recording grant: the terminal for the CLI, the MCP client for the MCP
-server, `build/Knips.app` for the app. A rebuilt binary re-prompts.
+server, `build/Knips.app` for the app.
 
 Before handoff, on the pull request's final head:
 
@@ -67,21 +69,22 @@ Before handoff, on the pull request's final head:
      touches.
    - A path that writes no movie (`displays`, `windows`, `probe`): its
      output for the changed case.
-3. For each movie, `ffprobe` (FFmpeg) reports its size, rate and
-   duration:
+3. Each movie matches what knips said it wrote. Every command that
+   writes one prints a summary line, `wrote <movie>: WxH, …`, with its
+   size and duration; `ffprobe` (FFmpeg) reads the file:
 
    ```sh
    ffprobe -v error -select_streams v:0 \
-     -show_entries stream=width,height,avg_frame_rate:format=duration \
+     -show_entries stream=width,height,avg_frame_rate,duration \
      -of default=noprint_wrappers=1 <movie>
    ```
 
-   It passes when the width and height are exactly the size the command
-   asks for (the region or window in points times the scale), the
-   `avg_frame_rate` is not above the requested `--fps`, and, for a
-   `record` take, the duration is within 0.1 s plus one frame interval
-   of the duration on `record`'s last line. An APNG reports
-   `duration=N/A`; its size alone is checked.
+   It passes when the width and height equal the `WxH` on the summary
+   line; the duration is within 0.1 s plus one frame interval of the
+   summary line's (an APNG reports `duration=N/A`, so only its size and
+   rate are checked); and `avg_frame_rate` is not above the `--fps`
+   given or its default (30 for `record`, 20 for a GIF or APNG
+   `export`), or, for `render` and a trimmed copy, the source take's.
 
 After the merge, for a `merged` delivery: nothing deploys, and a
 release is its own step ([docs/deployment.md](docs/deployment.md)), so

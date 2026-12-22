@@ -35,7 +35,8 @@
   Framework bindings are checked against FPC 3.2.2's `univint`/`cocoaint`
   and Apple's headers before being declared; anything unverified on real
   hardware is listed in [docs/spikes/0001-runtime-objc-class.md](docs/spikes/0001-runtime-objc-class.md)
-  until `knips probe` and a real recording clear it.
+  until the Definition of Done's [live verifier](DEFINITION_OF_DONE.md#live-verifier)
+  clears it.
 - **Edit shared instructions in `AGENTS.md`**; `CLAUDE.md` imports it with
   `@AGENTS.md`. `.agents/skills/` is canonical; `.claude/skills` is a symlink.
 
@@ -240,12 +241,9 @@ no `{$IFDEF DARWIN}` at all and are tested on every host.
 - `lwpt test` discovers `source/*.Test.pas`. Everything platform-neutral
   has a co-located suite and runs on Linux as well as macOS.
 - Darwin units cannot be unit-tested off-device. Their gate is the
-  live verifier in [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md#live-verifier):
-  the release gate, whose `knips probe` checks runtime class
-  registration, SCK enumeration and the AVAssetWriter open, then the
-  changed path run by the release binary, with its output played and
-  checked. It is a hard gate before handoff of any change to code that
-  ships in the binary.
+  [live verifier](DEFINITION_OF_DONE.md#live-verifier); its release
+  gate's `knips probe` checks runtime class registration, SCK
+  enumeration and the AVAssetWriter open.
 - Off-device, the Darwin units are type-checked with a cross compiler
   (`docs/tooling.md`); that catches declaration errors, not behaviour.
 

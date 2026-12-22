@@ -139,7 +139,8 @@ had never been run either, so `.git/hooks` held only samples.
 - **pre-push** is the real gate, piped and fail-fast: `lwpt format
   --check`, `lwpt build`, `lwpt test`, `lwpt agents --check`. About a
   minute, measured.
-- **`tools/release-gate.sh`** is the Definition of Done as a command:
+- **`tools/release-gate.sh`** is the Definition of Done's first item as a
+  command:
   the same four the pre-push hook runs — `lwpt format --check`, `lwpt
   build`, `lwpt test`, `lwpt agents --check` — plus `lwpt build --mode
   release` and `knips probe` against the release binary. Six steps, four
