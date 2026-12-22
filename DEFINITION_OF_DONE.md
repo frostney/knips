@@ -45,9 +45,9 @@ server writes.
 
 Before handoff, on the pull request's final head:
 
-1. `tools/release-gate.sh` exits zero. Its last line, `release-gate:
-   all 6 gate(s) passed`, goes in the pull request with the head SHA it
-   ran on. `--no-probe` does not stand in for it.
+1. `tools/release-gate.sh` exits zero. Its summary line,
+   `release-gate: all 6 gate(s) passed`, goes in the pull request with
+   the head SHA it ran on. `--no-probe` does not stand in for it.
 2. The release binary the gate left records through the changed path
    (the `record`, `render` or `export` command, the app or the MCP tool
    the change touches), and the movie plays in QuickTime Player. The
