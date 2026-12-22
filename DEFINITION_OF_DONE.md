@@ -69,9 +69,8 @@ Before handoff, on the pull request's final head:
      touches.
    - A path that writes no movie (`displays`, `windows`, `probe`): its
      output for the changed case.
-3. Each movie matches what knips said it wrote. Every command that
-   writes one prints a summary line, `wrote <movie>: WxH, …`, with its
-   size and duration; `ffprobe` (FFmpeg) reads the file:
+3. Each movie matches what knips said it wrote. `ffprobe` (FFmpeg)
+   reads the file:
 
    ```sh
    ffprobe -v error -select_streams v:0 \
@@ -79,12 +78,21 @@ Before handoff, on the pull request's final head:
      -of default=noprint_wrappers=1 <movie>
    ```
 
-   It passes when the width and height equal the `WxH` on the summary
-   line; the duration is within 0.1 s plus one frame interval of the
-   summary line's (an APNG reports `duration=N/A`, so only its size and
-   rate are checked); and `avg_frame_rate` is not above the `--fps`
-   given or its default (30 for `record`, 20 for a GIF or APNG
-   `export`), or, for `render` and a trimmed copy, the source take's.
+   It passes when:
+   - **Size:** the width and height equal the `WxH` on the command's
+     summary line (`wrote <movie>: WxH, …`). A line that gives none (a
+     trim, a render with nothing to apply, a `recovered` take) takes the
+     size of the take the movie came from; a movie the app wrote takes
+     the size `record` prints for the same region and scale.
+   - **Duration:** it is within 0.1 s plus one frame interval of the
+     summary line's duration; for a trim, of its end minus its start; for
+     a copied render, of the source take's; for a recovered take, of the
+     `recovered` line's. An APNG reports `duration=N/A`, so its duration
+     is not checked.
+   - **Rate:** `avg_frame_rate` is not above the rate the take was
+     recorded at (`record`'s `--fps`, 30 by default, which the take's
+     sidecar header also gives), and for a GIF or APNG `export` not above
+     its `--fps`, 20 by default.
 
 After the merge, for a `merged` delivery: nothing deploys, and a
 release is its own step ([docs/deployment.md](docs/deployment.md)), so
