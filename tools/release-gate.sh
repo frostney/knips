@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# The Definition of Done, as a command.
+# The Definition of Done's first item, as a command.
 #
 # DEFINITION_OF_DONE.md used to list these as prose and nothing ran them
 # in order, so "did the release gate pass?" was a question answered from

@@ -164,6 +164,12 @@ Changelog](https://keepachangelog.com/en/1.1.0/)'s: **Added**,
 
 ### Changed
 
+- The Definition of Done names its live verifier: a change to code
+  that ships in the binary is done once the release gate passes and the
+  release binary has run the changed path on a Mac, its movies checked
+  for size, rate and duration and seen to play, before handoff and
+  again on the merge commit.
+
 - Claude Code loads the shared agent instructions through an import that also works
   in Windows checkouts without symlink support.
 

@@ -15,7 +15,8 @@
   declaration and type errors, not runtime behaviour.
 - Lefthook is the only code-gate automation: pre-commit runs `lwpt format`,
   pre-push runs the real gate. There is no CI service — the release gate
-  on top of it is `tools/release-gate.sh`, run by hand
+  on top of it is `tools/release-gate.sh`, run by hand before handoff
+  and before a release
   ([Git hooks and the release gate](#git-hooks-and-the-release-gate)).
 
 ## Commands
@@ -28,6 +29,7 @@
 | `lwpt format [--check]` | canonical formatting; `--check` is the gate form |
 | `lwpt health [--hotspots]` | complexity report |
 | `./build/knips probe` | on-device toolchain gate |
+| `ffprobe` (FFmpeg) | size, rate and duration of a movie, for the Definition of Done's live verifier |
 
 ## Versions (verify live, don't trust memory)
 
@@ -137,7 +139,8 @@ had never been run either, so `.git/hooks` held only samples.
 - **pre-push** is the real gate, piped and fail-fast: `lwpt format
   --check`, `lwpt build`, `lwpt test`, `lwpt agents --check`. About a
   minute, measured.
-- **`tools/release-gate.sh`** is the Definition of Done as a command:
+- **`tools/release-gate.sh`** is the Definition of Done's first item as a
+  command:
   the same four the pre-push hook runs — `lwpt format --check`, `lwpt
   build`, `lwpt test`, `lwpt agents --check` — plus `lwpt build --mode
   release` and `knips probe` against the release binary. Six steps, four

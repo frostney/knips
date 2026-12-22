@@ -13,9 +13,10 @@ program Knips.Recording.Recovery.Test;
 // anywhere; they are simply not reachable from a Linux build. So the
 // suite has a Darwin body and an off-Darwin one that says so, rather
 // than being absent from the Linux run and leaving a hole nobody can
-// see. (See AGENTS.md, "Testing": Darwin units are gated by `knips
-// probe` and a real recording, and this is the sliver of one that a
-// unit test can still reach on the machine that has it.)
+// see. (See DEFINITION_OF_DONE.md, "Live verifier": Darwin units are
+// gated by the release gate and a real run of the changed path, and
+// this is the sliver of one that a unit test can still reach on the
+// machine that has it.)
 //
 // Nothing here records, and nothing here touches ~/Movies: every test
 // works in a directory of its own under the system temporary one and
