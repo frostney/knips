@@ -20,7 +20,7 @@ A change is shippable only when every applicable item holds.
   refresh workflow runs no gate.
 - Platform-neutral code has co-located `*.Test.pas` coverage of its
   public surface.
-- Darwin changes have passed the live verifier below.
+- A change in the live verifier's scope (below) has passed it.
 - Anything that could not be verified on hardware is listed in the
   relevant `docs/spikes/` entry, not silently assumed.
 - The affected `docs/` file is updated (one authoritative document per
@@ -37,23 +37,38 @@ A change is shippable only when every applicable item holds.
 
 knips's user records the screen on a Mac and plays the movie. The live
 verifier does the same with the change: real screen content, the
-release binary, a movie that plays. It runs on an Apple-silicon Mac
-whose terminal holds the Screen Recording grant, in its logged-in
-desktop session rather than over SSH, for every change to
-Darwin code or to what `record`, `render`, `export`, the app or the MCP
-server writes.
+release binary, output that plays.
+
+**Scope:** every change to code that ships in the `knips` binary
+(`source/`, `lwpt.toml`), the platform-neutral units included, since
+the binary runs them. A change that ships nothing in the binary
+(documentation, skills, workflows, tests alone) is out of scope.
+
+**Where:** an Apple-silicon Mac, in its logged-in desktop session
+rather than over SSH. The process that launches knips holds the Screen
+Recording grant: the terminal for the CLI, the MCP client for the MCP
+server, `build/Knips.app` for the app. A rebuilt binary re-prompts.
 
 Before handoff, on the pull request's final head:
 
 1. `tools/release-gate.sh` exits zero. Its summary line,
    `release-gate: all 6 gate(s) passed`, goes in the pull request with
    the head SHA it ran on. `--no-probe` does not stand in for it.
-2. The release binary the gate left records through the changed path
-   (the `record`, `render` or `export` command, the app or the MCP tool
-   the change touches), and the movie plays in QuickTime Player. The
-   pull request gives the command and the movie's pixel size, frame
-   rate and duration as this reports them, next to the size, rate and
-   duration that command should produce:
+2. The release binary the gate left runs the changed path, and the pull
+   request gives each command and what the checks below found:
+   - `record`: a take through the changed options. It plays in
+     QuickTime Player.
+   - `render` or `export`: run on a take the same binary recorded. An
+     MP4 plays in QuickTime Player; a GIF or APNG animates in a
+     browser.
+   - The app: through `build/Knips.app`, wrapped by
+     `tools/make-app.sh` (the camera needs the bundle).
+   - The MCP server: through an MCP client, the tool calls the change
+     touches.
+   - A path that writes no movie (`displays`, `windows`, `probe`): its
+     output for the changed case.
+3. For each movie, `ffprobe` (FFmpeg) reports its size, rate and
+   duration:
 
    ```sh
    ffprobe -v error -select_streams v:0 \
@@ -61,10 +76,16 @@ Before handoff, on the pull request's final head:
      -of default=noprint_wrappers=1 <movie>
    ```
 
+   It passes when the width and height are exactly the size the command
+   asks for (the region or window in points times the scale), the
+   `avg_frame_rate` is not above the requested `--fps`, and, for a
+   `record` take, the duration is within 0.1 s plus one frame interval
+   of the duration on `record`'s last line. An APNG reports
+   `duration=N/A`; its size alone is checked.
+
 After the merge, for a `merged` delivery: nothing deploys, and a
 release is its own step ([docs/deployment.md](docs/deployment.md)), so
-the delivered result is the merged revision. Run the same two steps on
-the merge commit and compare the movie's figures with the ones in the
-pull request. A change that touches neither Darwin code nor a movie
-knips writes (documentation, skills, workflows) needs no recording:
-confirm its text on `main` instead.
+the delivered result is the merged revision. Run the same steps on the
+merge commit; they pass by the same rules, and a movie made by the same
+command has the same size as the one in the pull request. A change out
+of scope needs no run: confirm its text on `main` instead.

@@ -17,7 +17,8 @@
 # The release gate — `lwpt build --mode release` plus `knips probe` on
 # the release binary — is not here, because it needs a Mac with Screen
 # Recording permission and takes minutes. It is `tools/release-gate.sh`,
-# run by hand before a release (see DEFINITION_OF_DONE.md).
+# run by hand before handoff and before a release (see
+# DEFINITION_OF_DONE.md, Live verifier).
 #
 # lwpt is expected on PATH. Point KNIPS_LWPT at another lwpt binary to
 # override. Do NOT bypass with `git commit --no-verify` or

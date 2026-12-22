@@ -164,11 +164,11 @@ Changelog](https://keepachangelog.com/en/1.1.0/)'s: **Added**,
 
 ### Changed
 
-- The Definition of Done names its live verifier: a change to Darwin
-  code or to a movie knips writes is done once the release gate passes
-  and a recording made through the changed path plays, with the gate's
-  summary line and the movie's size, rate and duration in the pull
-  request, and once both are run again on the merge commit.
+- The Definition of Done names its live verifier: a change to code
+  that ships in the binary is done once the release gate passes and the
+  release binary has run the changed path on a Mac, its movies checked
+  for size, rate and duration and seen to play, before handoff and
+  again on the merge commit.
 
 - Claude Code loads the shared agent instructions through an import that also works
   in Windows checkouts without symlink support.

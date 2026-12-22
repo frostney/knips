@@ -239,10 +239,13 @@ no `{$IFDEF DARWIN}` at all and are tested on every host.
 
 - `lwpt test` discovers `source/*.Test.pas`. Everything platform-neutral
   has a co-located suite and runs on Linux as well as macOS.
-- Darwin units cannot be unit-tested off-device. Their gate is
-  `knips probe` (runtime class registration, SCK enumeration,
-  AVAssetWriter open) followed by a real `record` that plays back in
-  QuickTime Player. Both are hard gates before handoff of any capture change.
+- Darwin units cannot be unit-tested off-device. Their gate is the
+  live verifier in [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md#live-verifier):
+  the release gate, whose `knips probe` checks runtime class
+  registration, SCK enumeration and the AVAssetWriter open, then the
+  changed path run by the release binary, with its output played and
+  checked. It is a hard gate before handoff of any change to code that
+  ships in the binary.
 - Off-device, the Darwin units are type-checked with a cross compiler
   (`docs/tooling.md`); that catches declaration errors, not behaviour.
 

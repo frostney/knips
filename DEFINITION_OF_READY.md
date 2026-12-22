@@ -11,7 +11,8 @@ item holds.
   `univint`/`cocoaint` bindings or Apple's headers, with the minimum
   macOS version noted.
 - **The verification path is stated**: a `*.Test.pas` suite for neutral
-  code; `knips probe` plus a real recording for Darwin code.
+  code, and the Definition of Done's live verifier for any change to
+  code that ships in the binary.
 - **It does not add linker flags to the default build entry** — or it
   is explicitly an ADR proposing to change that invariant.
 - **Vendored-unit changes are additive** (marked block) or documented in
