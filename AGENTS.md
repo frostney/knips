@@ -44,9 +44,8 @@
 
 lwpt on PATH (or a locally built binary; see
 [docs/quick-start.md](docs/quick-start.md)). **0.6.0 is what this repo is
-developed against and it runs every gate**. The
-`^0.7.0` in `lwpt.toml` is a different number and means a different
-thing: it is the release TAG the `cli` and `testing` packages are
+developed against and it runs every gate**. The `^0.7.0` in
+`lwpt.toml` is a different number and means a different thing: it is the release TAG the `cli` and `testing` packages are
 fetched from, not a requirement on the binary doing the fetching.
 
 `lwpt --help` and `lwpt <command> --help` describe the commands.
