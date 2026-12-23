@@ -11,7 +11,7 @@
   requirement, so TCC grants survive rebuilds locally; distribution
   still wants a Developer ID (see Signing and permissions).
 - There is no CI service. `lefthook`'s pre-push hook is the automatic
-  gate (`format --check`, `build`, `test`, `agents --check`) and
+  gate (`format --check`, `build`, `test`) and
   `tools/release-gate.sh` adds the release build and `knips probe` on a
   Mac ([tooling.md](tooling.md), DEFINITION_OF_DONE.md).
 
@@ -97,7 +97,7 @@ required for a non-sandboxed app.
    named that project and was configured to overwrite the curated prose
    from commit subjects; it has been deleted.
 3. `tools/release-gate.sh` on an Apple-silicon Mac with Screen Recording
-   permission — the Definition of Done's six gates in order. It must
+   permission — the Definition of Done's five gates in order. It must
    exit zero, and it leaves `build/knips` a release binary: that is the
    one that ships.
 4. Tag `X.Y.Z`; attach the `build/knips` step 3 left behind.
