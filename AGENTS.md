@@ -68,7 +68,7 @@ lwpt format --check   # formatter gate (no flag = rewrite in place)
 ./build/knips app                       # menu-bar app; drag a region, click to stop
 ./build/knips mcp                       # MCP server on stdin/stdout; EOF stops
 tools/make-app.sh                        # wrap the built binary in build/Knips.app
-tools/release-gate.sh                    # the Definition of Done's six gates, in order
+tools/release-gate.sh                    # the Definition of Done's five gates, in order
                                          # (leaves build/knips a RELEASE binary)
 lefthook install                         # once per clone: pre-commit + pre-push hooks
 ```

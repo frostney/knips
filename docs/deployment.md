@@ -97,7 +97,7 @@ required for a non-sandboxed app.
    named that project and was configured to overwrite the curated prose
    from commit subjects; it has been deleted.
 3. `tools/release-gate.sh` on an Apple-silicon Mac with Screen Recording
-   permission — the Definition of Done's six gates in order. It must
+   permission — the Definition of Done's five gates in order. It must
    exit zero, and it leaves `build/knips` a release binary: that is the
    one that ships.
 4. Tag `X.Y.Z`; attach the `build/knips` step 3 left behind.
