@@ -49,8 +49,7 @@ developed against and it runs every gate**. The
 thing: it is the release TAG the `cli` and `testing` packages are
 fetched from, not a requirement on the binary doing the fetching.
 
-`lwpt --help` and `lwpt <command> --help` describe the commands; `lwpt run`
-lists the project's tasks.
+`lwpt --help` and `lwpt <command> --help` describe the commands.
 
 ```bash
 lwpt install          # resolve cli + testing from the lwpt release tag
