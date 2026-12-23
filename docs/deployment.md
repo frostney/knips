@@ -11,7 +11,7 @@
   requirement, so TCC grants survive rebuilds locally; distribution
   still wants a Developer ID (see Signing and permissions).
 - There is no CI service. `lefthook`'s pre-push hook is the automatic
-  gate (`format --check`, `build`, `test`, `agents --check`) and
+  gate (`format --check`, `build`, `test`) and
   `tools/release-gate.sh` adds the release build and `knips probe` on a
   Mac ([tooling.md](tooling.md), DEFINITION_OF_DONE.md).
 

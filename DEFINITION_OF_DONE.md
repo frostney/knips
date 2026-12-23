@@ -2,20 +2,20 @@
 
 A change is shippable only when every applicable item holds.
 
-- **`tools/release-gate.sh` exits zero.** That is this list's first six
+- **`tools/release-gate.sh` exits zero.** That is this list's first five
   items, in order and in one command: `lwpt format --check`, `lwpt
-  build`, `lwpt test`, `lwpt agents --check`, `lwpt build --mode
-  release`, and `knips probe` against the release binary — release turns
+  build`, `lwpt test`, `lwpt build --mode release`, and `knips probe`
+  against the release binary — release turns
   on -O4's field reordering, which dev builds never exercise, and an
   alignment bug it exposed shipped crash-free in dev mode from the first
   on-device commit. Off a Mac, or without Screen Recording permission,
-  `--no-probe` runs the four that do not need one; that is enough only
+  `--no-probe` runs the three that do not need one; that is enough only
   for a change outside the live verifier's scope (below).
 
   **The run leaves `build/knips` a release binary**; `lwpt build` puts
   the dev one back, and the script says so on the way out.
 
-  The first four also run as the `pre-push` hook, which is installed by
+  The first three also run as the `pre-push` hook, which is installed by
   `lefthook install` and is the only code-gate automation this repository
   has — there is no CI service (docs/tooling.md); the weekly skills
   refresh workflow runs no gate.
@@ -54,7 +54,7 @@ server, `build/Knips.app` for the app.
 Before handoff, on the pull request's final head:
 
 1. `tools/release-gate.sh` exits zero. Its summary line,
-   `release-gate: all 6 gate(s) passed`, goes in the pull request with
+   `release-gate: all 5 gate(s) passed`, goes in the pull request with
    the head SHA it ran on. `--no-probe` does not stand in for it.
 2. The release binary the gate left runs the changed path, and the pull
    request gives each command and what the checks below found:

@@ -10,9 +10,9 @@
 #
 #   pre-commit  the canonical formatter (`lwpt format`), re-staging what
 #               it rewrites. Fast, so ordinary commits stay fast.
-#   pre-push    the real gate: format --check, build, test, and the
-#               agents-block check. About a minute, measured, and it is
-#               the last moment before work leaves the machine.
+#   pre-push    the real gate: format --check, build and test. About
+#               a minute, measured, and it is the last moment before
+#               work leaves the machine.
 #
 # The release gate — `lwpt build --mode release` plus `knips probe` on
 # the release binary — is not here, because it needs a Mac with Screen
@@ -67,10 +67,3 @@ pre-push:
         A co-located suite failed. Every platform-neutral unit has one
         and they all run on any host, so this failure is real wherever
         you are seeing it.
-
-    4_agents:
-      run: ${KNIPS_LWPT:-lwpt} agents --check
-      fail_text: |
-        The generated block at the end of AGENTS.md is stale. Run
-        `lwpt agents` and commit the result. Edit AGENTS.md, never
-        CLAUDE.md — that imports it with `@AGENTS.md`.

@@ -137,13 +137,12 @@ had never been run either, so `.git/hooks` held only samples.
 - **pre-commit** runs `lwpt format` on staged Pascal/TOML files with
   `stage_fixed: true`, so a commit stays fast.
 - **pre-push** is the real gate, piped and fail-fast: `lwpt format
-  --check`, `lwpt build`, `lwpt test`, `lwpt agents --check`. About a
-  minute, measured.
+  --check`, `lwpt build`, `lwpt test`. About a minute, measured.
 - **`tools/release-gate.sh`** is the Definition of Done's first item as a
   command:
-  the same four the pre-push hook runs — `lwpt format --check`, `lwpt
-  build`, `lwpt test`, `lwpt agents --check` — plus `lwpt build --mode
-  release` and `knips probe` against the release binary. Six steps, four
+  the same three the pre-push hook runs — `lwpt format --check`, `lwpt
+  build`, `lwpt test` — plus `lwpt build --mode release` and
+  `knips probe` against the release binary. Five steps, three
   with `--no-probe`. It is not a hook because the probe needs a Mac with
   Screen Recording permission and minutes rather than seconds.
   `--no-probe` runs the part any machine can.

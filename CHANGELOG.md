@@ -91,11 +91,11 @@ Changelog](https://keepachangelog.com/en/1.1.0/)'s: **Added**,
   against the link's own name, and `render` renamed over the link and
   replaced it. One policy for `record`, `render`, `export` and the trim,
   on the command line and over MCP.
-- `tools/release-gate.sh` runs the Definition of Done's six gates in
-  order — the pre-push four plus the release build and its probe — and
+- `tools/release-gate.sh` runs the Definition of Done's five gates in
+  order — the pre-push three plus the release build and its probe — and
   `lefthook.yml` gained the pre-push hook that was described in three
   documents and existed in none of them: `lwpt format --check`, `lwpt
-  build`, `lwpt test`, `lwpt agents --check`, about a minute. There is no
+  build`, `lwpt test`, about a minute. There is no
   CI service behind this repository and the documentation no longer
   implies there is. The gate says on its way out that it has left
   `build/knips` a release binary.
@@ -163,6 +163,9 @@ Changelog](https://keepachangelog.com/en/1.1.0/)'s: **Added**,
   refusal names the tool that can do the thing.
 
 ### Changed
+
+- `AGENTS.md` no longer carries a copy of lwpt's command reference, and
+  neither gate checks for one: `lwpt --help` describes the commands.
 
 - The Definition of Done names its live verifier: a change to code
   that ships in the binary is done once the release gate passes and the
